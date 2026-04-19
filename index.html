@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TypeRocket Kids – Learn Typing While Playing!</title>
+  <meta name="description" content="Fun kids typing game with race cars and flying planes!"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     WELCOME SCREEN
+═══════════════════════════════════════════════════════════ -->
+<div id="welcome-screen" class="screen active">
+  <div class="starfield"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="welcome-content">
+    <div class="logo-area">
+      <span class="logo-emoji">⌨️</span>
+      <h1 class="game-title">TypeRocket Kids</h1>
+      <p class="title-sub">Learn Typing · Race Fast · Fly High! 🚀</p>
+    </div>
+
+    <div class="mode-cards">
+      <!-- CAR CARD -->
+      <div class="mode-card car-card" id="btn-car">
+        <div class="card-inner"></div>
+        <div class="badge badge-car">🔥 POPULAR</div>
+        <div class="mode-img-wrap">
+          <div class="mode-img-glow"></div>
+          <img src="race_car.png?v=2" alt="Race Car" class="mode-img"/>
+        </div>
+        <h2 class="mode-title">🏎️ Car Race</h2>
+        <p class="mode-desc">Type words to fuel your race car and burn the road!</p>
+        <div class="mode-tags"><span>Speed</span><span>Action</span><span>Boost</span></div>
+        <button class="play-btn car-btn" onclick="selectMode('car')">PLAY NOW ▶</button>
+      </div>
+
+      <!-- PLANE CARD -->
+      <div class="mode-card plane-card" id="btn-plane">
+        <div class="card-inner"></div>
+        <div class="badge badge-plane">✨ NEW</div>
+        <div class="mode-img-wrap">
+          <div class="mode-img-glow"></div>
+          <img src="plane.png?v=2" alt="Airplane" class="mode-img"/>
+        </div>
+        <h2 class="mode-title">✈️ Sky Flight</h2>
+        <p class="mode-desc">Type words to soar higher and higher through the clouds!</p>
+        <div class="mode-tags"><span>Sky</span><span>Adventure</span><span>Rainbow</span></div>
+        <button class="play-btn plane-btn" onclick="selectMode('plane')">PLAY NOW ▶</button>
+      </div>
+    </div>
+
+    <div class="difficulty-row">
+      <span class="diff-label">Difficulty:</span>
+      <button class="diff-btn active" id="diff-easy"   onclick="setDiff('easy')">😊 Easy</button>
+      <button class="diff-btn"        id="diff-medium" onclick="setDiff('medium')">😮 Medium</button>
+      <button class="diff-btn"        id="diff-hard"   onclick="setDiff('hard')">🔥 Hard</button>
+    </div>
+
+    <div class="hs-banner">🏆 High Score: <span id="hs-val">0</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GAME SCREEN
+═══════════════════════════════════════════════════════════ -->
+<div id="game-screen" class="screen">
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-stat">
+      <span class="hud-label">⭐ Score</span>
+      <span class="hud-value" id="score-display">0</span>
+    </div>
+    <div class="hud-center">
+      <div class="hud-btns">
+        <button class="icon-btn" onclick="goHome()">🏠</button>
+        <button class="icon-btn" id="pause-btn" onclick="togglePause()">⏸</button>
+      </div>
+      <div class="lives-display" id="lives-display">❤️ ❤️ ❤️</div>
+    </div>
+    <div class="hud-stat right-stat">
+      <span class="hud-label">⚡ Level</span>
+      <span class="hud-value" id="level-display">1</span>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <span class="progress-txt" id="progress-txt">0 / 10</span>
+  </div>
+
+  <!-- ── CAR SCENE ─────────────────────────────────────── -->
+  <div id="car-scene" class="scene">
+    <!-- Sky -->
+    <div class="car-stars"></div>
+    <div class="car-moon"></div>
+    <div class="city-silhouette"></div>
+
+    <!-- Road -->
+    <div class="road-container">
+      <div class="road-surface"></div>
+      <div class="road-edge-top"></div>
+      <div class="dash-group" id="dash-group">
+        <div class="dash"></div>
+        <div class="dash"></div>
+        <div class="dash"></div>
+        <div class="dash"></div>
+        <div class="dash"></div>
+      </div>
+    </div>
+
+    <!-- Trees -->
+    <div class="tree-row" id="tree-row"></div>
+
+    <!-- Car -->
+    <div class="car-wrap" id="car-wrap">
+      <div class="speed-lines">
+        <div class="speed-line"></div>
+        <div class="speed-line"></div>
+        <div class="speed-line"></div>
+      </div>
+      <div class="flame">🔥</div>
+      <img src="race_car.png?v=2" alt="Car" id="car-img"/>
+      <div class="exhaust">
+        <div class="puff"></div>
+        <div class="puff"></div>
+        <div class="puff"></div>
+      </div>
+    </div>
+
+    <!-- Fuel bar -->
+    <div class="fuel-display">
+      <span class="bar-icon">⛽</span>
+      <div class="bar-track"><div class="bar-fill fuel-fill" id="fuel-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ── PLANE SCENE ────────────────────────────────────── -->
+  <div id="plane-scene" class="scene hidden">
+    <!-- Sky layers -->
+    <div class="plane-stars"></div>
+    <div class="nebula nebula1"></div>
+    <div class="nebula nebula2"></div>
+    <div class="rainbow"></div>
+
+    <!-- Cloud layers -->
+    <div class="cloud-layer layer1">
+      <div class="cloud-shape cl1-a"></div>
+      <div class="cloud-shape cl1-b"></div>
+    </div>
+    <div class="cloud-layer layer2">
+      <div class="cloud-shape cl2-a"></div>
+      <div class="cloud-shape cl2-b"></div>
+    </div>
+    <div class="cloud-layer layer3">
+      <div class="cloud-shape cl3-a"></div>
+      <div class="cloud-shape cl3-b"></div>
+    </div>
+
+    <!-- Birds -->
+    <div class="bird-anim" style="--bf:9s;--bd:0s;top:22%">🐦</div>
+    <div class="bird-anim" style="--bf:13s;--bd:3s;top:55%">🐦</div>
+    <div class="bird-anim" style="--bf:7s;--bd:5s;top:35%">🦅</div>
+
+    <!-- Plane -->
+    <div class="plane-wrap" id="plane-wrap">
+      <div class="contrail">
+        <div class="contrail-segment ctr6"></div>
+        <div class="contrail-segment ctr5"></div>
+        <div class="contrail-segment ctr4"></div>
+        <div class="contrail-segment ctr3"></div>
+        <div class="contrail-segment ctr2"></div>
+        <div class="contrail-segment ctr1"></div>
+      </div>
+      <img src="plane.png?v=2" alt="Plane" id="plane-img"/>
+    </div>
+
+    <!-- Altitude bar -->
+    <div class="alt-display">
+      <span class="bar-icon">🌤️</span>
+      <div class="bar-track"><div class="bar-fill alt-fill" id="alt-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ── WORD PANEL ─────────────────────────────────────── -->
+  <div class="word-panel">
+    <div class="combo-strip" id="combo-strip" style="display:none"></div>
+    <div class="word-cat" id="word-cat">📦 Category</div>
+    <div class="letters-row" id="letters-row"></div>
+    <div class="input-row">
+      <input type="text" id="type-input" class="type-input"
+             placeholder="type here…"
+             autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false"/>
+    </div>
+  </div>
+
+  <!-- Timer -->
+  <div class="timer-wrap">
+    <div class="timer-ring">
+      <svg viewBox="0 0 100 100">
+        <circle class="t-bg" cx="50" cy="50" r="42"/>
+        <circle class="t-fg" id="t-fg" cx="50" cy="50" r="42"/>
+      </svg>
+      <div class="timer-num" id="timer-num">15</div>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div class="pause-overlay hidden" id="pause-overlay">
+    <div class="pause-card">
+      <span class="pause-emoji">⏸️</span>
+      <h2>Paused</h2>
+      <p>Take a quick break!</p>
+      <button class="play-btn car-btn" onclick="togglePause()">▶ Resume</button>
+      <button class="play-btn" style="background:rgba(255,255,255,.15);margin-left:8px;" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     RESULT SCREEN
+═══════════════════════════════════════════════════════════ -->
+<div id="result-screen" class="screen">
+  <div class="result-particles" id="result-particles"></div>
+  <div class="result-card">
+    <span class="result-emoji" id="res-emoji">🎉</span>
+    <h2 class="result-title" id="res-title">Level Complete!</h2>
+    <div class="result-stats">
+      <div class="stat-box">
+        <span class="stat-icon">⭐</span>
+        <span class="stat-val" id="res-score">0</span>
+        <span class="stat-name">Score</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">🎯</span>
+        <span class="stat-val" id="res-acc">0%</span>
+        <span class="stat-name">Accuracy</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">⚡</span>
+        <span class="stat-val" id="res-wpm">0</span>
+        <span class="stat-name">WPM</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">🔥</span>
+        <span class="stat-val" id="res-combo">0×</span>
+        <span class="stat-name">Best Combo</span>
+      </div>
+    </div>
+    <div class="star-row">
+      <span class="big-star" id="rs1">⭐</span>
+      <span class="big-star" id="rs2">⭐</span>
+      <span class="big-star" id="rs3">⭐</span>
+    </div>
+    <p class="result-msg" id="res-msg">Amazing typing!</p>
+    <div class="result-btns">
+      <button class="play-btn car-btn"  id="btn-next"    onclick="nextLevel()">Next Level ▶</button>
+      <button class="play-btn plane-btn" onclick="restartGame()">🔄 Retry</button>
+      <button class="play-btn" style="background:rgba(255,255,255,.15);" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
